@@ -1,6 +1,6 @@
 # itsmlab.yaml - read by the checker (itsmlab) and by the wrappers itsmlab.sh / itsmlab.ps1.
-lab: 5                                   # the lab this repository is currently submitting
-baselines: {lab3: student}                # use our own Lab 3 alerts and request instrumentation
+lab: 6                                   # the lab this repository is currently submitting
+baselines: {lab3: student}                # use the accepted Lab 3 SLO and measured dependency profile
 repository: "Enigma987/itsm-svcdesk"             # your public GitHub repository, e.g. "jkowalski/itsm-svcdesk"
 submissions_repo: swasik/itsm-2026-submissions
 checker_image: ghcr.io/swasik/itsmlab:2026  # the course tag: leave it; a checker update is `docker pull` of this tag

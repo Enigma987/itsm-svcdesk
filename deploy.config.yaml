@@ -1,0 +1,24 @@
+# ai-generated: 100% - Codex used the accepted Lab 3 SLO and chose bounded shadow, weighted-canary and flag observation steps.
+lab6_deploy:
+  slo:
+    window: 30d
+    availability: {objective: 0.99}
+    latency: {objective: 0.95, threshold_seconds: 0.135}
+  gate:
+    availability: {max_burn_rate: 5, min_bad_requests: 5}
+    latency: {max_burn_rate: 3, min_bad_requests: 12}
+    min_requests: 150
+    interval: 3s
+    observation_window: 15s
+    expected_rate: 40
+    throughput_floor_fraction: 0.25
+  steps:
+    - {weight: 10, min_duration: 45s}
+    - {weight: 50, min_duration: 20s}
+  timeout: 165s
+  shadow: {tool: nginx, min_requests: 300, min_duration: 25s}
+  flag:
+    name: svcdesk-2-1
+    steps:
+      - {percent: 10, min_duration: 45s}
+      - {percent: 50, min_duration: 20s}

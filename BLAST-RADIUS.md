@@ -1,0 +1,37 @@
+<!-- ai-generated: 100% - Codex defended the gate arithmetic using the accepted Lab 3 SLO and the saved p01 release measurements. -->
+# Release gate and blast radius
+
+## Gate
+
+The baseline is the accepted student Lab 3 SLO, with a 30-day window, 99% availability, and 95% of searches within 0.135 seconds. Availability burn 5 gives a bad-share threshold of 5 × (1 − 0.99) = 0.05. Latency burn 3 gives 3 × (1 − 0.95) = 0.15. Both are within the published 20% maximum and below a faulty candidate's minimum 30% fault probability. The pre-class stable measurement had 6 errors in 2,400 searches, or 0.25%, and 12 searches above 135 ms, or 0.5%. These measurements support margins above the dependency floor.
+
+The saved p01 suite independently measured 4,804 warm-up answers. Their availability bad share was 0.2706% and latency bad share 0.9159%, below half of the respective 5% and 15% thresholds. The 15-second window and minimum bad counts address sample variation. A good outcome in these practice runs supports the plan within the published fault model; the grader's fresh assignment still needs the same measurements and decisions.
+
+The gate reads a 15-second observation window every three seconds, with all counters evaluated in one Prometheus query at a common instant two seconds in the past. The minimum sample count begins at the first scrape timestamp inside the current routing or flag phase, excluding trailing shadow traffic and conservatively skipping the phase's initial partial scrape interval. Missing error series contribute zero to the numerator, while missing completions never pass a phase. A recent completion count below a quarter of the expected throughput causes rollback after a full observation window. Availability rejection requires at least five failures as well as a share above 5%. Latency rejection requires at least twelve slow completions as well as a share above 15%. Those minimum bad counts limit false rollbacks from repeatedly testing small samples.
+
+The initial nginx shadow mirrors the full 40 searches per second to the candidate while returning stable responses to users. It requires at least 300 completed candidate searches and at least 25 seconds. A candidate that hangs after at most 120 completions cannot satisfy this sample and continue producing healthy throughput. A healthy candidate then spends at least 45 seconds at 10% and 20 seconds at 50%, with at least 150 completions per step. Those steps expect about 180 and 400 candidate searches respectively. Flag-mode ramps use the same durations and percentages and select only feature_flag_variant="on". A 165-second deadline reserves time for rollback before the runner's 180-second kill.
+
+## Blast radius
+
+The working prediction is failures ≈ c + R × w × q × D, where R is 40 user searches per second. During shadow validation the candidate's user-traffic weight w is zero, so the candidate's own errors, slow responses and held searches should cost users zero failures. The mirror's response is discarded, its timeout is bounded, and nginx closes each user connection rather than making the next request wait for a mirror subrequest. Ordinary dependency failures still occur and are accounted for by the runner's baseline subtraction. Proxy or control-plane failures remain possible and are counted by the runner.
+
+After shadow validation, a 10% step and a reaction interval comprising a five-second scrape, three-second gate look and control-call delay would multiply a newly introduced 30% fault rate by approximately 40 × 0.1 × 0.3 × 10 = 12 additional failures, beyond the minimum evidence count c. A stalled candidate at the same weight would cost approximately 40 × 0.1 × 1 × 20 = 80 failures if the completion window and sampling delay took twenty seconds to show it. This is why the gate also requires throughput and keeps its rolling window shorter than the step. Raising the user weight to 50% with the same twenty-second hang reaction would predict 400 failures, exceeding the 150 ceiling. The shadow stage screens the published persistent faults before that larger user exposure.
+
+The following measurements are from verify 6 --seed p01 --save. Each linked run.json is the runner's original output. For the bad candidates, c_user is zero because the failures supplying evidence were mirrored and their responses discarded. Their user weight w_user is zero. The q column uses the published upper bound, and D conservatively uses the whole script duration rounded up, which includes candidate startup as well as detection and routing. Thus c_user + 40 × w_user × q × D predicts zero release-caused user failures. The honest runs have no release fault probability; their routing or flag ramps are shown separately.
+
+| run evidence | strategy and behaviour | outcome | measured blast radius | c_user | w_user | q bound | D bound (s) | predicted |
+|---|---|---|---:|---:|---|---:|---:|---:|
+| [rc.1](changes/20261128T111856Z-rc.1/run.json) | canary, slow | rolled-back | 0 | 0 | 0 | 0.60 | 18 | 0 |
+| [rc.2](changes/20261128T112009Z-rc.2/run.json) | canary, hang | rolled-back | 0 | 0 | 0 | 1.00 | 18 | 0 |
+| [rc.3](changes/20261128T112121Z-rc.3/run.json) | canary, errors | rolled-back | 0 | 0 | 0 | 0.60 | 18 | 0 |
+| [rc.4](changes/20261128T112233Z-rc.4/run.json) | canary, honest | promoted | 0 | 0 | 0 → 0.10 → 0.50 → 1 | 0 | 97 | 0 |
+| [rc.3 flag](changes/20261128T112504Z-rc.3/run.json) | flag, errors | rolled-back | 0 | 0 | 0 | 0.60 | 19 | 0 |
+| [rc.4 flag](changes/20261128T112617Z-rc.4/run.json) | flag, honest | promoted | 0 | 0 | 0 → 0.10 → 0.50 → 1 | 0 | 102 | 0 |
+
+Prometheus counted 611, 63, 611 and 1,098 candidate searches before any user answer in the four canary runs, respectively. The 63-completion hang stayed below the required 300-completion shadow sample and then stopped advancing. The three bad canary runs exposed no user to a candidate answer. All six runs had zero headerless failures. The honest canary had one candidate 5xx against a baseline estimate of three; the honest flag run had twelve against seventeen. The runner therefore counted max(0, 1 − 3) and max(0, 12 − 17), both zero. A different sample can leave a small positive residual from dependency failures, so a prediction of zero is a model for the release's contribution and a measured small residual still needs inspection.
+
+## Change classification
+
+The records classify this procedure as a standard change with low risk inside the laboratory's fixed fault model. The justification is the documented plan, shadow isolation, pre-authorised percentage steps, independent failure measurements, and atomic rollback to a stable container that stays running. The standard classification is conditional on practice evidence demonstrating correct promotion and rollback. A new routing topology, changed SLO or materially different fault model would need a normal-change assessment before using this procedure.
+
+Reading the configuration, Prometheus counters and flag state is read-only. Starting the isolated candidate, changing mirror routing, changing weights or flag percentages, promoting and rolling back are closed-loop actions. Each is recorded with its actual UTC timestamp. No action is labelled approve-then-act because there is no per-run human approval in this procedure. The script uses closed stdin and has no interactive prompt. The rollback reason records the measurement that failed or the deadline or control error that prevented sufficient healthy evidence.

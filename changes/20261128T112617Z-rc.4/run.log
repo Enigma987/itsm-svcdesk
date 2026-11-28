@@ -1,0 +1,107 @@
+11:26:17 candidate itsmlab.local/lab6-candidate:313421d1d326, stable ghcr.io/swasik/svcdesk-v2-seeded:2.0.0, strategy flag
+11:26:17 config: SLO window 30d; availability 0.99 (max burn 5); latency 0.95 under 0.135s (max burn 3); min_requests 150; interval 3s; timeout 165s; steps 10 50 % for 45 20 s
+11:26:17 Prometheus http://prometheus:9090; Caddy admin http://edge:2019
+11:26:17 action [read-only] read release plan and accepted Lab 3 SLO thresholds from configuration
+11:26:17 weights now 100 0 0
+11:26:17 action [closed-loop] isolate candidate at routing weights 100/0/0
+11:26:17 flag svcdesk-2-1 on for 100 % of searches
+11:26:17 action [closed-loop] set svcdesk-2-1 enabled percentage to 100
+11:26:18 action [read-only] confirmed flag state true through OFREP
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Recreate 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Recreated 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Starting 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Started 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Waiting 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Healthy 
+11:26:19 svcdesk-canary runs itsmlab.local/lab6-candidate:313421d1d326
+11:26:19 action [closed-loop] start isolated candidate through Compose with no dependency recreation
+11:26:19 weights now 0 0 100
+11:26:19 action [closed-loop] mirror live searches to candidate while serving users from stable
+11:26:19 action [read-only] shadow confirmed Prometheus is available before collecting a fresh phase baseline
+11:26:23 action [read-only] shadow read completed searches, errors and latency buckets from Prometheus
+11:26:23 action [read-only] shadow established fresh scrape baseline at counter 18
+11:26:23 shadow age=4s completed=0 recent=0 errors=0 slow=0 throughput_floor=150
+11:26:26 action [read-only] shadow read completed searches, errors and latency buckets from Prometheus
+11:26:26 shadow age=7s completed=0 recent=0 errors=0 slow=0 throughput_floor=150
+11:26:29 action [read-only] shadow read completed searches, errors and latency buckets from Prometheus
+11:26:29 shadow age=10s completed=200 recent=281.04 errors=0 slow=3.6304 throughput_floor=150
+11:26:32 action [read-only] shadow read completed searches, errors and latency buckets from Prometheus
+11:26:32 shadow age=13s completed=200 recent=401.03999999999996 errors=0 slow=4.8304 throughput_floor=150
+11:26:35 action [read-only] shadow read completed searches, errors and latency buckets from Prometheus
+11:26:35 shadow age=16s completed=400 recent=521.04 errors=0 slow=6.0304 throughput_floor=150
+11:26:38 action [read-only] shadow read completed searches, errors and latency buckets from Prometheus
+11:26:38 shadow age=19s completed=600 recent=598.5598559855986 errors=0 slow=4.500450045 throughput_floor=150
+11:26:41 action [read-only] shadow read completed searches, errors and latency buckets from Prometheus
+11:26:41 shadow age=22s completed=600 recent=598.5598559855986 errors=0 slow=4.500450045 throughput_floor=150
+11:26:44 action [read-only] shadow read completed searches, errors and latency buckets from Prometheus
+11:26:44 shadow age=25s completed=800 recent=598.875105970597 errors=1.8154 slow=4.500450045 throughput_floor=150
+11:26:44 shadow passed: availability=0.003031349912 latency=0.007514839071 completed=800
+11:26:44 weights now 100 0 0
+11:26:44 action [closed-loop] finish shadow and restore direct stable routing
+11:26:44 flag svcdesk-2-1 on for 0 % of searches
+11:26:44 action [closed-loop] set svcdesk-2-1 enabled percentage to 0
+11:26:45 action [read-only] confirmed flag state false through OFREP
+11:26:45 weights now 0 100 0
+11:26:45 action [closed-loop] route users to candidate with feature disabled
+11:26:45 flag svcdesk-2-1 on for 10 % of searches
+11:26:45 action [closed-loop] set svcdesk-2-1 enabled percentage to 10
+11:26:46 action [read-only] flag-10 confirmed Prometheus is available before collecting a fresh phase baseline
+11:26:49 action [read-only] flag-10 read completed searches, errors and latency buckets from Prometheus
+11:26:49 flag-10 age=3s completed=0 recent=538.5 errors=3 slow=6 throughput_floor=15
+11:26:52 action [read-only] flag-10 read completed searches, errors and latency buckets from Prometheus
+11:26:52 flag-10 age=6s completed=0 recent=538.5 errors=3 slow=6 throughput_floor=15
+11:26:55 action [read-only] flag-10 read completed searches, errors and latency buckets from Prometheus
+11:26:55 action [read-only] flag-10 established fresh scrape baseline at counter 997
+11:26:55 flag-10 age=9s completed=0 recent=268.5 errors=1.5 slow=3 throughput_floor=15
+11:26:58 action [read-only] flag-10 read completed searches, errors and latency buckets from Prometheus
+11:26:58 flag-10 age=12s completed=19 recent=58.5 errors=0 slow=0 throughput_floor=15
+11:27:01 action [read-only] flag-10 read completed searches, errors and latency buckets from Prometheus
+11:27:01 flag-10 age=15s completed=19 recent=58.5 errors=0 slow=0 throughput_floor=15
+11:27:04 action [read-only] flag-10 read completed searches, errors and latency buckets from Prometheus
+11:27:04 flag-10 age=18s completed=43 recent=64.5 errors=0 slow=0 throughput_floor=15
+11:27:07 action [read-only] flag-10 read completed searches, errors and latency buckets from Prometheus
+11:27:07 flag-10 age=21s completed=43 recent=64.5 errors=0 slow=0 throughput_floor=15
+11:27:10 action [read-only] flag-10 read completed searches, errors and latency buckets from Prometheus
+11:27:10 flag-10 age=24s completed=64 recent=67.50675067506751 errors=0 slow=0 throughput_floor=15
+11:27:13 action [read-only] flag-10 read completed searches, errors and latency buckets from Prometheus
+11:27:14 flag-10 age=27s completed=84 recent=61.5123024604921 errors=0 slow=0 throughput_floor=15
+11:27:17 action [read-only] flag-10 read completed searches, errors and latency buckets from Prometheus
+11:27:17 flag-10 age=31s completed=84 recent=61.5123024604921 errors=0 slow=0 throughput_floor=15
+11:27:20 action [read-only] flag-10 read completed searches, errors and latency buckets from Prometheus
+11:27:20 flag-10 age=34s completed=103 recent=58.505850585058504 errors=0 slow=0 throughput_floor=15
+11:27:23 action [read-only] flag-10 read completed searches, errors and latency buckets from Prometheus
+11:27:23 flag-10 age=37s completed=124 recent=60 errors=1.5 slow=0 throughput_floor=15
+11:27:26 action [read-only] flag-10 read completed searches, errors and latency buckets from Prometheus
+11:27:26 flag-10 age=40s completed=124 recent=60 errors=1.5 slow=0 throughput_floor=15
+11:27:29 action [read-only] flag-10 read completed searches, errors and latency buckets from Prometheus
+11:27:29 flag-10 age=43s completed=139 recent=54 errors=1.5 slow=0 throughput_floor=15
+11:27:32 action [read-only] flag-10 read completed searches, errors and latency buckets from Prometheus
+11:27:32 flag-10 age=46s completed=139 recent=54 errors=1.5 slow=0 throughput_floor=15
+11:27:35 action [read-only] flag-10 read completed searches, errors and latency buckets from Prometheus
+11:27:35 flag-10 age=49s completed=153 recent=43.5 errors=0 slow=0 throughput_floor=15
+11:27:35 flag-10 passed: availability=0 latency=0 completed=153
+11:27:35 flag svcdesk-2-1 on for 50 % of searches
+11:27:35 action [closed-loop] set svcdesk-2-1 enabled percentage to 50
+11:27:36 action [read-only] flag-50 confirmed Prometheus is available before collecting a fresh phase baseline
+11:27:39 action [read-only] flag-50 read completed searches, errors and latency buckets from Prometheus
+11:27:39 flag-50 age=3s completed=0 recent=45 errors=0 slow=0 throughput_floor=75
+11:27:42 action [read-only] flag-50 read completed searches, errors and latency buckets from Prometheus
+11:27:42 flag-50 age=6s completed=0 recent=45 errors=0 slow=0 throughput_floor=75
+11:27:45 action [read-only] flag-50 read completed searches, errors and latency buckets from Prometheus
+11:27:45 action [read-only] flag-50 established fresh scrape baseline at counter 1267
+11:27:45 flag-50 age=9s completed=0 recent=175.5175517551755 errors=0 slow=0 throughput_floor=75
+11:27:48 action [read-only] flag-50 read completed searches, errors and latency buckets from Prometheus
+11:27:48 flag-50 age=12s completed=92 recent=289.52895289528954 errors=0 slow=4.500450045 throughput_floor=75
+11:27:51 action [read-only] flag-50 read completed searches, errors and latency buckets from Prometheus
+11:27:51 flag-50 age=15s completed=92 recent=289.52895289528954 errors=0 slow=4.500450045 throughput_floor=75
+11:27:54 action [read-only] flag-50 read completed searches, errors and latency buckets from Prometheus
+11:27:54 flag-50 age=18s completed=196 recent=294 errors=0 slow=6 throughput_floor=75
+11:27:57 action [read-only] flag-50 read completed searches, errors and latency buckets from Prometheus
+11:27:57 flag-50 age=21s completed=196 recent=294 errors=0 slow=6 throughput_floor=75
+11:27:57 flag-50 passed: availability=0 latency=0.02040816327 completed=196
+11:27:57 flag svcdesk-2-1 on for 100 % of searches
+11:27:57 action [closed-loop] set svcdesk-2-1 enabled percentage to 100
+11:27:58 action [read-only] confirmed flag state true through OFREP
+11:27:58 action [closed-loop] promote candidate with feature enabled for all searches
+11:27:58 record: /tmp/itsmlab6-azgrqb6x/run-6-rc.4/record/CHANGE.md
+11:27:58 outcome: promoted - shadow and every flag step passed the configured SLI and completion-throughput gates (101 s)
