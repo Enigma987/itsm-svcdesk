@@ -8,5 +8,5 @@ __pycache__/
 data/
 *.db
 
-# Local course package includes intentionally vulnerable practice fixtures.
-/Laboratory 5/
+# The Lab 5 handout requires intentionally vulnerable practice fixtures to stay local.
+/Laboratory 5/lab5-practice/
