@@ -1,0 +1,7 @@
+{"TableDescription":{"TableName":"svcdesk_lab7_notes","BillingMode":"PAY_PER_REQUEST","AttributeDefinitions":[{"AttributeName":"ticket_id","AttributeType":"S"},{"AttributeName":"sequence","AttributeType":"N"}],"KeySchema":[{"AttributeName":"ticket_id","KeyType":"HASH"},{"AttributeName":"sequence","KeyType":"RANGE"}],"CreationDateTime":1797073945.603,"TableStatus":"ACTIVE","TableId":"e921f530-f61c-11f1-beac-bbeeaa771900"}}
+{}
+{}
+{"Item":{"ticket_id":{"S":"LAB7-1"},"sequence":{"N":"2"},"note":{"S":"Service restored after rollback"}}}
+{"__type":"com.amazonaws.dynamodb.v20120810#ConditionalCheckFailedException","message":"The conditional request failed"}
+{"Count":2,"ScannedCount":2,"Items":[{"ticket_id":{"S":"LAB7-1"},"sequence":{"N":"1"},"note":{"S":"Incident acknowledged by on-call"}},{"ticket_id":{"S":"LAB7-1"},"sequence":{"N":"2"},"note":{"S":"Service restored after rollback"}}]}
+{"TableDescription":{"TableName":"svcdesk_lab7_notes","TableSizeBytes":0,"TableStatus":"DELETING","TableArn":"arn:scylla:alternator:alternator_svcdesk_lab7_notes:scylla:table/svcdesk_lab7_notes","TableId":"e921f530-f61c-11f1-beac-bbeeaa771900","BillingModeSummary":{"LastUpdateToPayPerRequestDateTime":1797073945.603,"BillingMode":"PAY_PER_REQUEST"},"ProvisionedThroughput":{"ReadCapacityUnits":0,"WriteCapacityUnits":0,"NumberOfDecreasesToday":0},"WarmThroughput":{"ReadUnitsPerSecond":0,"WriteUnitsPerSecond":0,"Status":"DELETING"}}}

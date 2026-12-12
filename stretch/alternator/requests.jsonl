@@ -1,0 +1,7 @@
+{"target":"DynamoDB_20120810.CreateTable","body":{"TableName":"svcdesk_lab7_notes","BillingMode":"PAY_PER_REQUEST","AttributeDefinitions":[{"AttributeName":"ticket_id","AttributeType":"S"},{"AttributeName":"sequence","AttributeType":"N"}],"KeySchema":[{"AttributeName":"ticket_id","KeyType":"HASH"},{"AttributeName":"sequence","KeyType":"RANGE"}]}}
+{"target":"DynamoDB_20120810.PutItem","body":{"TableName":"svcdesk_lab7_notes","Item":{"ticket_id":{"S":"LAB7-1"},"sequence":{"N":"1"},"note":{"S":"Incident acknowledged by on-call"}}}}
+{"target":"DynamoDB_20120810.PutItem","body":{"TableName":"svcdesk_lab7_notes","Item":{"ticket_id":{"S":"LAB7-1"},"sequence":{"N":"2"},"note":{"S":"Service restored after rollback"}}}}
+{"target":"DynamoDB_20120810.GetItem","body":{"TableName":"svcdesk_lab7_notes","Key":{"ticket_id":{"S":"LAB7-1"},"sequence":{"N":"2"}},"ConsistentRead":true}}
+{"target":"DynamoDB_20120810.PutItem","body":{"TableName":"svcdesk_lab7_notes","Item":{"ticket_id":{"S":"LAB7-1"},"sequence":{"N":"2"},"note":{"S":"This duplicate must not overwrite recovery"}},"ConditionExpression":"attribute_not_exists(ticket_id)"}}
+{"target":"DynamoDB_20120810.Query","body":{"TableName":"svcdesk_lab7_notes","KeyConditionExpression":"ticket_id = :ticket","ExpressionAttributeValues":{":ticket":{"S":"LAB7-1"}},"ConsistentRead":true}}
+{"target":"DynamoDB_20120810.DeleteTable","body":{"TableName":"svcdesk_lab7_notes"}}
